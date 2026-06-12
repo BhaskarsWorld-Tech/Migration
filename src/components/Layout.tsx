@@ -27,7 +27,7 @@ export default function Layout() {
       <aside className="w-60 shrink-0 border-r border-[var(--border)] bg-white flex flex-col">
         <div className="flex items-center gap-2.5 px-5 h-16 border-b border-[var(--border)]">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center glow">
-            <Boxes size={18} className="text-slate-900" />
+            <Boxes size={18} className="text-white" />
           </div>
           <div>
             <div className="text-sm font-semibold text-slate-900 leading-tight">DataForge</div>
@@ -78,7 +78,7 @@ export default function Layout() {
             <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500" />
           </button>
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center text-xs font-semibold text-slate-900">BR</div>
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center text-xs font-semibold text-white">BR</div>
             <div className="text-sm">
               <div className="text-slate-800 leading-tight">Bhaskar R</div>
               <div className="text-[11px] text-slate-500 leading-tight">Platform Admin</div>

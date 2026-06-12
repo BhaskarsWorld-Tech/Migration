@@ -19,7 +19,7 @@ export function Button({ children, primary, onClick }: { children: ReactNode; pr
       onClick={onClick}
       className={
         primary
-          ? "px-4 py-2 rounded-lg text-sm font-medium bg-indigo-500 hover:bg-indigo-400 text-slate-900 transition-colors"
+          ? "px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
           : "px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--panel)] hover:bg-[var(--panel-2)] text-slate-800 transition-colors"
       }
     >
