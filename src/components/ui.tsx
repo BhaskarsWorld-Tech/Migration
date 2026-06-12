@@ -5,8 +5,8 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   return (
     <div className="flex items-start justify-between mb-6">
       <div>
-        <h1 className="text-2xl font-semibold text-white tracking-tight">{title}</h1>
-        {subtitle && <p className="text-sm text-slate-400 mt-1">{subtitle}</p>}
+        <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">{title}</h1>
+        {subtitle && <p className="text-sm text-slate-500 mt-1">{subtitle}</p>}
       </div>
       {actions && <div className="flex gap-2">{actions}</div>}
     </div>
@@ -19,8 +19,8 @@ export function Button({ children, primary, onClick }: { children: ReactNode; pr
       onClick={onClick}
       className={
         primary
-          ? "px-4 py-2 rounded-lg text-sm font-medium bg-indigo-500 hover:bg-indigo-400 text-white transition-colors"
-          : "px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--panel)] hover:bg-[var(--panel-2)] text-slate-200 transition-colors"
+          ? "px-4 py-2 rounded-lg text-sm font-medium bg-indigo-500 hover:bg-indigo-400 text-slate-900 transition-colors"
+          : "px-4 py-2 rounded-lg text-sm font-medium border border-[var(--border)] bg-[var(--panel)] hover:bg-[var(--panel-2)] text-slate-800 transition-colors"
       }
     >
       {children}
@@ -29,16 +29,16 @@ export function Button({ children, primary, onClick }: { children: ReactNode; pr
 }
 
 const statusStyles: Record<string, string> = {
-  Success: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-  Passed: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-  Healthy: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-  Fresh: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-  Failed: "bg-rose-500/10 text-rose-400 border-rose-500/30",
-  Stale: "bg-rose-500/10 text-rose-400 border-rose-500/30",
-  Running: "bg-sky-500/10 text-sky-400 border-sky-500/30",
-  Warning: "bg-amber-500/10 text-amber-400 border-amber-500/30",
-  Degraded: "bg-amber-500/10 text-amber-400 border-amber-500/30",
-  Skipped: "bg-slate-500/10 text-slate-400 border-slate-500/30",
+  Success: "bg-emerald-500/10 text-emerald-600 border-emerald-500/30",
+  Passed: "bg-emerald-500/10 text-emerald-600 border-emerald-500/30",
+  Healthy: "bg-emerald-500/10 text-emerald-600 border-emerald-500/30",
+  Fresh: "bg-emerald-500/10 text-emerald-600 border-emerald-500/30",
+  Failed: "bg-rose-500/10 text-rose-600 border-rose-500/30",
+  Stale: "bg-rose-500/10 text-rose-600 border-rose-500/30",
+  Running: "bg-sky-500/10 text-sky-600 border-sky-500/30",
+  Warning: "bg-amber-500/10 text-amber-600 border-amber-500/30",
+  Degraded: "bg-amber-500/10 text-amber-600 border-amber-500/30",
+  Skipped: "bg-slate-500/10 text-slate-500 border-slate-500/30",
 };
 
 export function StatusBadge({ status }: { status: RunStatus | string }) {
@@ -74,7 +74,7 @@ export function toast(message: string) {
   }
   const el = document.createElement("div");
   el.className =
-    "px-4 py-2.5 rounded-lg text-sm text-slate-100 border border-indigo-500/40 bg-[#121a2b] shadow-lg shadow-indigo-500/10 transition-opacity duration-300";
+    "px-4 py-2.5 rounded-lg text-sm text-slate-900 border border-indigo-500/40 bg-white shadow-lg shadow-indigo-500/10 transition-opacity duration-300";
   el.textContent = message;
   host.appendChild(el);
   setTimeout(() => { el.style.opacity = "0"; }, 2600);
@@ -86,7 +86,7 @@ export function Table({ headers, children }: { headers: string[]; children: Reac
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-slate-400 border-b border-[var(--border)]">
+          <tr className="text-left text-slate-500 border-b border-[var(--border)]">
             {headers.map((h) => (
               <th key={h} className="py-3 px-3 font-medium whitespace-nowrap">{h}</th>
             ))}
@@ -99,5 +99,5 @@ export function Table({ headers, children }: { headers: string[]; children: Reac
 }
 
 export function Tag({ children }: { children: ReactNode }) {
-  return <span className="px-2 py-0.5 rounded-md text-xs bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">{children}</span>;
+  return <span className="px-2 py-0.5 rounded-md text-xs bg-indigo-500/10 text-indigo-600 border border-indigo-500/20">{children}</span>;
 }

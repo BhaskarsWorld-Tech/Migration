@@ -72,11 +72,11 @@ export default function Transformations() {
 
       <div className="grid lg:grid-cols-5 gap-4">
         <Card className="lg:col-span-3 !p-0 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] bg-[#0c1220]">
-            <span className="text-xs font-mono text-slate-400">models/curated/fct_orders.sql</span>
-            <span className="text-xs text-emerald-400">✓ syntax valid</span>
+          <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] bg-white">
+            <span className="text-xs font-mono text-slate-500">models/curated/fct_orders.sql</span>
+            <span className="text-xs text-emerald-600">✓ syntax valid</span>
           </div>
-          <pre className="p-4 text-[12.5px] leading-relaxed font-mono text-slate-300 overflow-x-auto whitespace-pre max-h-[560px]">{sql}</pre>
+          <pre className="p-4 text-[12.5px] leading-relaxed font-mono text-slate-700 overflow-x-auto whitespace-pre max-h-[560px]">{sql}</pre>
         </Card>
 
         <div className="lg:col-span-2 space-y-4">
@@ -86,7 +86,7 @@ export default function Transformations() {
                 <button
                   key={t}
                   onClick={() => setTab(t)}
-                  className={`px-4 py-2.5 text-xs font-medium capitalize ${tab === t ? "text-indigo-300 border-b-2 border-indigo-400" : "text-slate-400 hover:text-slate-200"}`}
+                  className={`px-4 py-2.5 text-xs font-medium capitalize ${tab === t ? "text-indigo-600 border-b-2 border-indigo-400" : "text-slate-500 hover:text-slate-800"}`}
                 >
                   {t === "preview" ? "Query Preview" : t === "mapping" ? "Schema Mapping" : "Version History"}
                 </button>
@@ -103,7 +103,7 @@ export default function Transformations() {
                     </thead>
                     <tbody className="divide-y divide-[var(--border)]">
                       {preview.map((r, i) => (
-                        <tr key={i}>{Object.values(r).map((v, j) => <td key={j} className="py-1.5 px-2 text-slate-300 whitespace-nowrap">{v}</td>)}</tr>
+                        <tr key={i}>{Object.values(r).map((v, j) => <td key={j} className="py-1.5 px-2 text-slate-700 whitespace-nowrap">{v}</td>)}</tr>
                       ))}
                     </tbody>
                   </table>
@@ -114,8 +114,8 @@ export default function Transformations() {
                 <Table headers={["Source Column", "Target Column", "Action"]}>
                   {mappings.map((m, i) => (
                     <tr key={i}>
-                      <td className="py-2 px-3 font-mono text-xs text-slate-400">{m.src}</td>
-                      <td className="py-2 px-3 font-mono text-xs text-slate-200">{m.tgt}</td>
+                      <td className="py-2 px-3 font-mono text-xs text-slate-500">{m.src}</td>
+                      <td className="py-2 px-3 font-mono text-xs text-slate-800">{m.tgt}</td>
                       <td className="py-2 px-3"><Tag>{m.action}</Tag></td>
                     </tr>
                   ))}
@@ -125,9 +125,9 @@ export default function Transformations() {
                 <div className="space-y-3">
                   {versions.map((v) => (
                     <div key={v.v} className="flex items-start gap-3 text-sm">
-                      <span className="font-mono text-xs text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-md mt-0.5">{v.v}</span>
+                      <span className="font-mono text-xs text-indigo-600 bg-indigo-500/10 px-2 py-0.5 rounded-md mt-0.5">{v.v}</span>
                       <div>
-                        <div className="text-slate-200">{v.note}</div>
+                        <div className="text-slate-800">{v.note}</div>
                         <div className="text-xs text-slate-500">{v.who} · {v.when}</div>
                       </div>
                     </div>
@@ -138,11 +138,11 @@ export default function Transformations() {
           </Card>
 
           <Card>
-            <h3 className="text-sm font-medium text-slate-300 mb-2">AI Assist</h3>
-            <p className="text-xs text-slate-400 mb-3">Convert dialects, explain queries, or generate models from a prompt.</p>
+            <h3 className="text-sm font-medium text-slate-700 mb-2">AI Assist</h3>
+            <p className="text-xs text-slate-500 mb-3">Convert dialects, explain queries, or generate models from a prompt.</p>
             <div className="flex flex-wrap gap-2">
               {["Oracle → Snowflake", "Teradata → BigQuery", "Explain this query", "Optimize joins", "Generate tests"].map((a) => (
-                <button key={a} onClick={() => toast(`AI Assist: "${a}" queued on this model`)} className="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-slate-300 hover:border-indigo-500/50 hover:bg-indigo-500/10">{a}</button>
+                <button key={a} onClick={() => toast(`AI Assist: "${a}" queued on this model`)} className="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-slate-700 hover:border-indigo-500/50 hover:bg-indigo-500/10">{a}</button>
               ))}
             </div>
           </Card>

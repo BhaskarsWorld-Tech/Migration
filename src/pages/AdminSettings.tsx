@@ -30,12 +30,12 @@ export default function AdminSettings() {
       <div className="grid md:grid-cols-2 gap-4">
         {settings.map((s) => (
           <Card key={s.section}>
-            <h3 className="text-sm font-medium text-slate-300 mb-4">{s.section}</h3>
+            <h3 className="text-sm font-medium text-slate-700 mb-4">{s.section}</h3>
             <div className="space-y-3">
               {s.items.map((i) => (
                 <div key={i.k} className="flex items-center justify-between text-sm border-b border-[var(--border)] pb-3 last:border-0 last:pb-0">
-                  <span className="text-slate-400">{i.k}</span>
-                  <span className="text-slate-200">{i.v}</span>
+                  <span className="text-slate-500">{i.k}</span>
+                  <span className="text-slate-800">{i.v}</span>
                 </div>
               ))}
             </div>

@@ -37,7 +37,7 @@ export default function Monitoring() {
             key={f}
             onClick={() => setFilter(f)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
-              filter === f ? "bg-indigo-500/15 text-indigo-300 border-indigo-500/30" : "border-[var(--border)] text-slate-400 hover:text-slate-200"
+              filter === f ? "bg-indigo-500/15 text-indigo-600 border-indigo-500/30" : "border-[var(--border)] text-slate-500 hover:text-slate-800"
             }`}
           >
             {f}
@@ -51,18 +51,18 @@ export default function Monitoring() {
             <tr
               key={r.id}
               onClick={() => { setSelected(selected === r.id ? null : r.id); toast(`${r.id} · ${r.pipeline} · ${r.status}${r.error ? ` — ${r.error}` : ""}`); }}
-              className={`cursor-pointer ${selected === r.id ? "bg-indigo-500/10" : "hover:bg-white/[0.04]"}`}
+              className={`cursor-pointer ${selected === r.id ? "bg-indigo-500/10" : "hover:bg-slate-100"}`}
             >
               <td className="py-3 px-3 text-slate-500 font-mono text-xs">{r.id}</td>
-              <td className="py-3 px-3 text-slate-200 font-medium">{r.pipeline}</td>
-              <td className="py-3 px-3 text-slate-400">{r.start}</td>
-              <td className="py-3 px-3 text-slate-400">{r.end}</td>
-              <td className="py-3 px-3 text-slate-400">{r.duration}</td>
-              <td className="py-3 px-3 text-slate-400">{r.records.toLocaleString()}</td>
-              <td className="py-3 px-3 text-slate-400">{r.retries}</td>
-              <td className="py-3 px-3 text-slate-400">${r.cost.toFixed(2)}</td>
+              <td className="py-3 px-3 text-slate-800 font-medium">{r.pipeline}</td>
+              <td className="py-3 px-3 text-slate-500">{r.start}</td>
+              <td className="py-3 px-3 text-slate-500">{r.end}</td>
+              <td className="py-3 px-3 text-slate-500">{r.duration}</td>
+              <td className="py-3 px-3 text-slate-500">{r.records.toLocaleString()}</td>
+              <td className="py-3 px-3 text-slate-500">{r.retries}</td>
+              <td className="py-3 px-3 text-slate-500">${r.cost.toFixed(2)}</td>
               <td className="py-3 px-3"><StatusBadge status={r.status} /></td>
-              <td className="py-3 px-3 text-rose-400/80 text-xs max-w-[220px] truncate">{r.error || "—"}</td>
+              <td className="py-3 px-3 text-rose-600/80 text-xs max-w-[220px] truncate">{r.error || "—"}</td>
             </tr>
           ))}
         </Table>

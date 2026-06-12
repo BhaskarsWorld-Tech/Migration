@@ -35,15 +35,15 @@ export default function Catalog() {
             <Card key={a.name} onClick={() => navigate("/lineage")}>
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-300"><Icon size={16} /></div>
+                  <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-600"><Icon size={16} /></div>
                   <div>
-                    <div className="text-sm font-mono text-slate-100">{a.name}</div>
+                    <div className="text-sm font-mono text-slate-900">{a.name}</div>
                     <div className="text-[11px] text-slate-500">{a.type} · owned by {a.owner}</div>
                   </div>
                 </div>
                 <span className="text-[11px] text-slate-500">{a.usage.toLocaleString()} queries/mo</span>
               </div>
-              <p className="text-xs text-slate-400 mb-3">{a.description}</p>
+              <p className="text-xs text-slate-500 mb-3">{a.description}</p>
               <div className="flex items-center justify-between">
                 <div className="flex gap-1.5 flex-wrap">{a.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
                 <span className="text-[11px] text-slate-500 shrink-0">{a.rows} rows · refreshed {a.refreshed}</span>
@@ -54,13 +54,13 @@ export default function Catalog() {
       </div>
 
       <Card>
-        <h3 className="text-sm font-medium text-slate-300 mb-3 flex items-center gap-2"><BookMarked size={15} className="text-indigo-400" /> Business Glossary</h3>
+        <h3 className="text-sm font-medium text-slate-700 mb-3 flex items-center gap-2"><BookMarked size={15} className="text-indigo-600" /> Business Glossary</h3>
         <div className="space-y-3">
           {glossary.map((g) => (
             <div key={g.term} className="text-sm">
-              <span className="text-slate-100 font-medium">{g.term}</span>
+              <span className="text-slate-900 font-medium">{g.term}</span>
               <span className="text-slate-500 text-xs ml-2">steward: {g.steward}</span>
-              <p className="text-xs text-slate-400 mt-0.5">{g.definition}</p>
+              <p className="text-xs text-slate-500 mt-0.5">{g.definition}</p>
             </div>
           ))}
         </div>

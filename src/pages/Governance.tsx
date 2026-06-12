@@ -29,13 +29,13 @@ export default function Governance() {
 
       <div className="grid lg:grid-cols-2 gap-4 mb-4">
         <Card>
-          <h3 className="text-sm font-medium text-slate-300 mb-3 flex items-center gap-2"><ShieldCheck size={15} className="text-emerald-400" /> Active Policies</h3>
+          <h3 className="text-sm font-medium text-slate-700 mb-3 flex items-center gap-2"><ShieldCheck size={15} className="text-emerald-600" /> Active Policies</h3>
           <Table headers={["Policy", "Scope", "Type", "Status"]}>
             {policies.map((p) => (
               <tr key={p.name}>
-                <td className="py-2.5 px-3 text-slate-200">{p.name}</td>
-                <td className="py-2.5 px-3 text-slate-400 font-mono text-xs">{p.scope}</td>
-                <td className="py-2.5 px-3 text-slate-300 text-xs">{p.type}</td>
+                <td className="py-2.5 px-3 text-slate-800">{p.name}</td>
+                <td className="py-2.5 px-3 text-slate-500 font-mono text-xs">{p.scope}</td>
+                <td className="py-2.5 px-3 text-slate-700 text-xs">{p.type}</td>
                 <td className="py-2.5 px-3"><StatusBadge status={p.status} /></td>
               </tr>
             ))}
@@ -43,12 +43,12 @@ export default function Governance() {
         </Card>
 
         <Card>
-          <h3 className="text-sm font-medium text-slate-300 mb-3 flex items-center gap-2"><Users size={15} className="text-indigo-400" /> Roles (RBAC)</h3>
+          <h3 className="text-sm font-medium text-slate-700 mb-3 flex items-center gap-2"><Users size={15} className="text-indigo-600" /> Roles (RBAC)</h3>
           <Table headers={["Role", "Members", "Permissions"]}>
             {roles.map((r) => (
               <tr key={r.role}>
-                <td className="py-2.5 px-3 text-slate-200 font-mono text-xs">{r.role}</td>
-                <td className="py-2.5 px-3 text-slate-400">{r.members}</td>
+                <td className="py-2.5 px-3 text-slate-800 font-mono text-xs">{r.role}</td>
+                <td className="py-2.5 px-3 text-slate-500">{r.members}</td>
                 <td className="py-2.5 px-3"><div className="flex gap-1.5 flex-wrap">{r.perms.map((p) => <Tag key={p}>{p}</Tag>)}</div></td>
               </tr>
             ))}
@@ -57,13 +57,13 @@ export default function Governance() {
       </div>
 
       <Card>
-        <h3 className="text-sm font-medium text-slate-300 mb-3 flex items-center gap-2"><FileSearch size={15} className="text-cyan-400" /> Audit Trail</h3>
+        <h3 className="text-sm font-medium text-slate-700 mb-3 flex items-center gap-2"><FileSearch size={15} className="text-cyan-600" /> Audit Trail</h3>
         <div className="space-y-3">
           {audit.map((a, i) => (
             <div key={i} className="flex items-start gap-3 text-sm">
               <KeyRound size={14} className="text-slate-500 mt-0.5 shrink-0" />
               <div>
-                <span className="text-slate-200">{a.what}</span>
+                <span className="text-slate-800">{a.what}</span>
                 <div className="text-xs text-slate-500">{a.who} · {a.when}</div>
               </div>
             </div>
