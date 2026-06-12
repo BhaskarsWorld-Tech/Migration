@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Play, GitCommitHorizontal, Wand2 } from "lucide-react";
-import { Card, PageHeader, Button, Table, Tag } from "../components/ui";
+import { Card, PageHeader, Button, Table, Tag, toast } from "../components/ui";
 
 const sql = `-- model: curated.orders  (dbt: fct_orders)
 -- converted: Oracle SQL → Snowflake
@@ -63,9 +63,9 @@ export default function Transformations() {
         subtitle="fct_orders.sql · Snowflake dialect"
         actions={
           <>
-            <Button><span className="flex items-center gap-1.5"><Wand2 size={14} /> Convert Dialect</span></Button>
-            <Button><span className="flex items-center gap-1.5"><GitCommitHorizontal size={14} /> Generate dbt Model</span></Button>
-            <Button primary><span className="flex items-center gap-1.5"><Play size={14} /> Run Preview</span></Button>
+            <Button onClick={() => toast("Dialect converted: Oracle → Snowflake (3 functions rewritten)")}><span className="flex items-center gap-1.5"><Wand2 size={14} /> Convert Dialect</span></Button>
+            <Button onClick={() => toast("dbt model generated: models/curated/fct_orders.sql + schema.yml")}><span className="flex items-center gap-1.5"><GitCommitHorizontal size={14} /> Generate dbt Model</span></Button>
+            <Button primary onClick={() => { setTab("preview"); toast("Preview executed: 3 rows · 1.2 GB scanned · 0.84s"); }}><span className="flex items-center gap-1.5"><Play size={14} /> Run Preview</span></Button>
           </>
         }
       />
@@ -142,7 +142,7 @@ export default function Transformations() {
             <p className="text-xs text-slate-400 mb-3">Convert dialects, explain queries, or generate models from a prompt.</p>
             <div className="flex flex-wrap gap-2">
               {["Oracle → Snowflake", "Teradata → BigQuery", "Explain this query", "Optimize joins", "Generate tests"].map((a) => (
-                <button key={a} className="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-slate-300 hover:border-indigo-500/50 hover:bg-indigo-500/10">{a}</button>
+                <button key={a} onClick={() => toast(`AI Assist: "${a}" queued on this model`)} className="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] text-slate-300 hover:border-indigo-500/50 hover:bg-indigo-500/10">{a}</button>
               ))}
             </div>
           </Card>

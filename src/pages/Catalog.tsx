@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Search, Table2, Eye, LayoutDashboard as DashIcon, BookMarked } from "lucide-react";
 import { catalogAssets, glossary } from "../data/mock";
 import { Card, PageHeader, Tag } from "../components/ui";
@@ -6,7 +7,9 @@ import { Card, PageHeader, Tag } from "../components/ui";
 const typeIcon: Record<string, typeof Table2> = { Table: Table2, View: Eye, Dashboard: DashIcon };
 
 export default function Catalog() {
-  const [q, setQ] = useState("");
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(params.get("q") ?? "");
+  const navigate = useNavigate();
   const assets = catalogAssets.filter(
     (a) => a.name.toLowerCase().includes(q.toLowerCase()) || a.tags.some((t) => t.includes(q.toLowerCase())),
   );
@@ -29,7 +32,7 @@ export default function Catalog() {
         {assets.map((a) => {
           const Icon = typeIcon[a.type] ?? Table2;
           return (
-            <Card key={a.name} className="hover:border-indigo-500/40 transition-colors cursor-pointer">
+            <Card key={a.name} onClick={() => navigate("/lineage")}>
               <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-300"><Icon size={16} /></div>

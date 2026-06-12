@@ -1,11 +1,26 @@
 import { useState } from "react";
 import { pipelineRuns, type RunStatus } from "../data/mock";
-import { Card, PageHeader, StatusBadge, Table, Button } from "../components/ui";
+import { Card, PageHeader, StatusBadge, Table, Button, toast } from "../components/ui";
 
 const filters: ("All" | RunStatus)[] = ["All", "Success", "Failed", "Running", "Warning", "Skipped"];
 
+function exportCsv(rows: typeof pipelineRuns) {
+  const header = "run_id,pipeline,start,end,duration,records,retries,cost,status,error";
+  const body = rows.map((r) =>
+    [r.id, r.pipeline, r.start, r.end, r.duration, r.records, r.retries, r.cost, r.status, JSON.stringify(r.error)].join(","),
+  );
+  const blob = new Blob([[header, ...body].join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "pipeline_runs.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast(`Exported ${rows.length} runs to pipeline_runs.csv`);
+}
+
 export default function Monitoring() {
   const [filter, setFilter] = useState<"All" | RunStatus>("All");
+  const [selected, setSelected] = useState<string | null>(null);
   const rows = filter === "All" ? pipelineRuns : pipelineRuns.filter((r) => r.status === filter);
 
   return (
@@ -13,7 +28,7 @@ export default function Monitoring() {
       <PageHeader
         title="Monitoring & Logs"
         subtitle="Execution details for every pipeline run"
-        actions={<Button>Export CSV</Button>}
+        actions={<Button onClick={() => exportCsv(rows)}>Export CSV</Button>}
       />
 
       <div className="flex gap-2 mb-4">
@@ -33,7 +48,11 @@ export default function Monitoring() {
       <Card>
         <Table headers={["Run ID", "Pipeline", "Start", "End", "Duration", "Records", "Retries", "Cost", "Status", "Error"]}>
           {rows.map((r) => (
-            <tr key={r.id} className="hover:bg-white/[0.02]">
+            <tr
+              key={r.id}
+              onClick={() => { setSelected(selected === r.id ? null : r.id); toast(`${r.id} · ${r.pipeline} · ${r.status}${r.error ? ` — ${r.error}` : ""}`); }}
+              className={`cursor-pointer ${selected === r.id ? "bg-indigo-500/10" : "hover:bg-white/[0.04]"}`}
+            >
               <td className="py-3 px-3 text-slate-500 font-mono text-xs">{r.id}</td>
               <td className="py-3 px-3 text-slate-200 font-medium">{r.pipeline}</td>
               <td className="py-3 px-3 text-slate-400">{r.start}</td>

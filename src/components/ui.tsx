@@ -50,8 +50,35 @@ export function StatusBadge({ status }: { status: RunStatus | string }) {
   );
 }
 
-export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`card p-5 ${className}`}>{children}</div>;
+export function Card({ children, className = "", onClick }: { children: ReactNode; className?: string; onClick?: () => void }) {
+  return (
+    <div
+      className={`card p-5 ${onClick ? "cursor-pointer hover:border-indigo-500/40 transition-colors" : ""} ${className}`}
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } } : undefined}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function toast(message: string) {
+  let host = document.getElementById("toast-host");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "toast-host";
+    host.className = "fixed bottom-5 right-5 z-[100] flex flex-col gap-2 items-end";
+    document.body.appendChild(host);
+  }
+  const el = document.createElement("div");
+  el.className =
+    "px-4 py-2.5 rounded-lg text-sm text-slate-100 border border-indigo-500/40 bg-[#121a2b] shadow-lg shadow-indigo-500/10 transition-opacity duration-300";
+  el.textContent = message;
+  host.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; }, 2600);
+  setTimeout(() => { el.remove(); }, 3000);
 }
 
 export function Table({ headers, children }: { headers: string[]; children: ReactNode }) {

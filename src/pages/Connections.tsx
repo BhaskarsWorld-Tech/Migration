@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Plus, Zap, Database } from "lucide-react";
 import { connections } from "../data/mock";
-import { Card, PageHeader, StatusBadge, Button, Table } from "../components/ui";
+import { Card, PageHeader, StatusBadge, Button, Table, toast } from "../components/ui";
 
 const typeColors: Record<string, string> = {
   Oracle: "bg-red-500/15 text-red-300", PostgreSQL: "bg-sky-500/15 text-sky-300",
@@ -13,6 +14,8 @@ const typeColors: Record<string, string> = {
 
 export default function Connections() {
   const [showModal, setShowModal] = useState(false);
+  const [connType, setConnType] = useState("Oracle");
+  const navigate = useNavigate();
 
   return (
     <div>
@@ -36,8 +39,11 @@ export default function Connections() {
               <td className="py-3 px-3"><StatusBadge status={c.status} /></td>
               <td className="py-3 px-3">
                 <div className="flex gap-1.5">
-                  <button className="px-2.5 py-1 text-xs rounded-md border border-[var(--border)] text-slate-300 hover:bg-white/5 flex items-center gap-1"><Zap size={11} /> Test</button>
-                  <button className="px-2.5 py-1 text-xs rounded-md border border-[var(--border)] text-slate-300 hover:bg-white/5">Browse</button>
+                  <button
+                    onClick={() => toast(c.status === "Failed" ? `✗ ${c.name}: connection refused` : `✓ ${c.name}: connection OK (${c.status === "Degraded" ? "high latency" : "42ms"})`)}
+                    className="px-2.5 py-1 text-xs rounded-md border border-[var(--border)] text-slate-300 hover:bg-white/5 flex items-center gap-1"
+                  ><Zap size={11} /> Test</button>
+                  <button onClick={() => navigate("/catalog")} className="px-2.5 py-1 text-xs rounded-md border border-[var(--border)] text-slate-300 hover:bg-white/5">Browse</button>
                 </div>
               </td>
             </tr>
@@ -52,7 +58,11 @@ export default function Connections() {
             <div className="space-y-3">
               <div className="grid grid-cols-5 gap-2">
                 {["Oracle", "PostgreSQL", "Snowflake", "BigQuery", "Kafka", "S3", "GCS", "Databricks", "SQL Server", "API"].map((t) => (
-                  <button key={t} className="px-2 py-2 rounded-lg border border-[var(--border)] text-[11px] text-slate-300 hover:border-indigo-500/50 hover:bg-indigo-500/10">{t}</button>
+                  <button
+                    key={t}
+                    onClick={() => setConnType(t)}
+                    className={`px-2 py-2 rounded-lg border text-[11px] ${connType === t ? "border-indigo-500 bg-indigo-500/15 text-indigo-200" : "border-[var(--border)] text-slate-300 hover:border-indigo-500/50 hover:bg-indigo-500/10"}`}
+                  >{t}</button>
                 ))}
               </div>
               <input placeholder="Connection name" className="w-full px-3 py-2 rounded-lg bg-[var(--panel)] border border-[var(--border)] text-sm focus:outline-none focus:border-indigo-500/50" />
@@ -65,8 +75,8 @@ export default function Connections() {
             </div>
             <div className="flex justify-end gap-2 mt-5">
               <Button onClick={() => setShowModal(false)}>Cancel</Button>
-              <Button>Test Connection</Button>
-              <Button primary onClick={() => setShowModal(false)}>Save</Button>
+              <Button onClick={() => toast("✓ Connection test passed (38ms)")}>Test Connection</Button>
+              <Button primary onClick={() => { setShowModal(false); toast("Connection saved — credentials stored in Vault"); }}>Save</Button>
             </div>
           </div>
         </div>

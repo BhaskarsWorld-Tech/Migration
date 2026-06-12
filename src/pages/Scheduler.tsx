@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Plus, Clock, FileInput, Link2, Radio } from "lucide-react";
 import { schedules } from "../data/mock";
-import { Card, PageHeader, Button, Table } from "../components/ui";
+import { Card, PageHeader, Button, Table, toast } from "../components/ui";
 
 const triggerIcon: Record<string, { icon: typeof Clock; color: string }> = {
   Cron: { icon: Clock, color: "text-indigo-400" },
@@ -12,12 +13,15 @@ const triggerIcon: Record<string, { icon: typeof Clock; color: string }> = {
 };
 
 export default function Scheduler() {
+  const [enabled, setEnabled] = useState<Record<string, boolean>>(
+    Object.fromEntries(schedules.map((s) => [s.pipeline, s.enabled])),
+  );
   return (
     <div>
       <PageHeader
         title="Job Scheduler"
         subtitle="Cron, event-driven, and dependency-based triggers"
-        actions={<Button primary><span className="flex items-center gap-1.5"><Plus size={15} /> New Schedule</span></Button>}
+        actions={<Button primary onClick={() => toast("Schedule builder opened — pick a pipeline and trigger type")}><span className="flex items-center gap-1.5"><Plus size={15} /> New Schedule</span></Button>}
       />
 
       <Card>
@@ -33,12 +37,15 @@ export default function Scheduler() {
                 <td className="py-3 px-3 text-slate-400">{s.nextRun}</td>
                 <td className="py-3 px-3 text-slate-400">{s.owner}</td>
                 <td className="py-3 px-3">
-                  <span className={`relative inline-flex w-9 h-5 rounded-full transition-colors ${s.enabled ? "bg-indigo-500" : "bg-slate-600"}`}>
-                    <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${s.enabled ? "left-[18px]" : "left-0.5"}`} />
-                  </span>
+                  <button
+                    onClick={() => { const next = !enabled[s.pipeline]; setEnabled({ ...enabled, [s.pipeline]: next }); toast(`${s.pipeline} schedule ${next ? "enabled" : "disabled"}`); }}
+                    className={`relative inline-flex w-9 h-5 rounded-full transition-colors ${enabled[s.pipeline] ? "bg-indigo-500" : "bg-slate-600"}`}
+                  >
+                    <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${enabled[s.pipeline] ? "left-[18px]" : "left-0.5"}`} />
+                  </button>
                 </td>
                 <td className="py-3 px-3">
-                  <button className="px-2.5 py-1 text-xs rounded-md border border-[var(--border)] text-slate-300 hover:bg-white/5">Run Now</button>
+                  <button onClick={() => toast(`▶ Triggered ${s.pipeline} — run queued`)} className="px-2.5 py-1 text-xs rounded-md border border-[var(--border)] text-slate-300 hover:bg-white/5">Run Now</button>
                 </td>
               </tr>
             );

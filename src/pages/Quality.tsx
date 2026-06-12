@@ -1,6 +1,6 @@
 import { Plus, ShieldCheck, ShieldAlert, ShieldX } from "lucide-react";
 import { qualityRules } from "../data/mock";
-import { Card, PageHeader, StatusBadge, Button, Table } from "../components/ui";
+import { Card, PageHeader, StatusBadge, Button, Table, toast } from "../components/ui";
 
 export default function Quality() {
   const passed = qualityRules.filter((r) => r.status === "Passed").length;
@@ -12,7 +12,7 @@ export default function Quality() {
       <PageHeader
         title="Data Quality Rules"
         subtitle="Declarative checks executed with every pipeline run"
-        actions={<Button primary><span className="flex items-center gap-1.5"><Plus size={15} /> New Rule</span></Button>}
+        actions={<Button primary onClick={() => toast("Rule builder opened — choose a table, column and rule type")}><span className="flex items-center gap-1.5"><Plus size={15} /> New Rule</span></Button>}
       />
 
       <div className="grid grid-cols-3 gap-4 mb-6">
@@ -33,7 +33,7 @@ export default function Quality() {
       <Card>
         <Table headers={["Rule Name", "Table", "Column", "Rule Type", "Failed Rows", "Last Run", "Status"]}>
           {qualityRules.map((r) => (
-            <tr key={r.name} className="hover:bg-white/[0.02]">
+            <tr key={r.name} onClick={() => toast(`${r.name}: ${r.type} on ${r.table}.${r.column} — ${r.status}${r.failedRows ? ` (${r.failedRows.toLocaleString()} failing rows)` : ""}`)} className="hover:bg-white/[0.04] cursor-pointer">
               <td className="py-3 px-3 text-slate-200 font-medium">{r.name}</td>
               <td className="py-3 px-3 text-slate-400 font-mono text-xs">{r.table}</td>
               <td className="py-3 px-3 text-slate-400 font-mono text-xs">{r.column}</td>

@@ -1,4 +1,4 @@
-import { Card, PageHeader, Button } from "../components/ui";
+import { Card, PageHeader, Button, toast } from "../components/ui";
 
 const settings = [
   { section: "Notifications", items: [
@@ -26,7 +26,7 @@ const settings = [
 export default function AdminSettings() {
   return (
     <div>
-      <PageHeader title="Admin Settings" subtitle="Platform-wide configuration" actions={<Button primary>Save Changes</Button>} />
+      <PageHeader title="Admin Settings" subtitle="Platform-wide configuration" actions={<Button primary onClick={() => toast("✓ Settings saved and propagated to all environments")}>Save Changes</Button>} />
       <div className="grid md:grid-cols-2 gap-4">
         {settings.map((s) => (
           <Card key={s.section}>

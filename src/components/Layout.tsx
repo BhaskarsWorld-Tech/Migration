@@ -1,8 +1,9 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, Plug, GitBranch, Code2, ShieldCheck, CalendarClock,
   Activity, BookOpen, Network, DollarSign, Landmark, Settings, Search, Bell, Boxes,
 } from "lucide-react";
+import { toast } from "./ui";
 
 const nav = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -20,6 +21,7 @@ const nav = [
 ];
 
 export default function Layout() {
+  const navigate = useNavigate();
   return (
     <div className="flex h-screen overflow-hidden">
       <aside className="w-60 shrink-0 border-r border-[var(--border)] bg-[#0c1220] flex flex-col">
@@ -62,10 +64,16 @@ export default function Layout() {
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               placeholder="Search pipelines, tables, runs…  (⌘K)"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  navigate(`/catalog?q=${encodeURIComponent(e.currentTarget.value)}`);
+                  e.currentTarget.value = "";
+                }
+              }}
               className="w-full pl-9 pr-4 py-2 rounded-lg bg-[var(--panel)] border border-[var(--border)] text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500/50"
             />
           </div>
-          <button className="relative p-2 rounded-lg hover:bg-white/5 text-slate-400">
+          <button onClick={() => { toast("3 unread alerts: billing_sap_extract failed · curated.billing stale · SLA breach on finance_monthly_close"); navigate("/monitoring"); }} className="relative p-2 rounded-lg hover:bg-white/5 text-slate-400">
             <Bell size={18} />
             <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500" />
           </button>

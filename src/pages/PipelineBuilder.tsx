@@ -4,7 +4,7 @@ import {
   addEdge, type Connection, type Node, type Edge, Position, Handle, type NodeProps,
 } from "@xyflow/react";
 import { Database, Filter, GitMerge, Code2, ShieldCheck, Table2, BellRing, Play, Save } from "lucide-react";
-import { PageHeader, Button } from "../components/ui";
+import { PageHeader, Button, toast } from "../components/ui";
 
 const palette = [
   { label: "Source", icon: Database, color: "#22d3ee" },
@@ -64,8 +64,8 @@ export default function PipelineBuilder() {
         subtitle="orders_oracle_to_snowflake · drag nodes, connect edges, deploy"
         actions={
           <>
-            <Button><span className="flex items-center gap-1.5"><Save size={14} /> Save Draft</span></Button>
-            <Button primary><span className="flex items-center gap-1.5"><Play size={14} /> Run Pipeline</span></Button>
+            <Button onClick={() => toast("Draft saved · v15 — 8 nodes, 7 edges")}><span className="flex items-center gap-1.5"><Save size={14} /> Save Draft</span></Button>
+            <Button primary onClick={() => toast("▶ Pipeline run started: run-9822 — view it in Monitoring")}><span className="flex items-center gap-1.5"><Play size={14} /> Run Pipeline</span></Button>
           </>
         }
       />
